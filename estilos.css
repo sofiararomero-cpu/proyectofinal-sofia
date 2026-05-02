@@ -1,0 +1,408 @@
+* {
+    margin: 0;
+}
+
+a {
+    text-decoration: none;
+position: relative;
+/*Esto me sirve mucho para quitar línea de bajo  y el relative para linea que ocupare abajo*/
+}
+header{
+    position: fixed;
+/*mantiene el header siempre visible en la parte de arriba*/
+top: 0;
+left: 0;
+/*pegado arriba y a la izquierda*/
+width: 100%;
+z-index: 1000; /* propiedad que m ayuda a qye este por encima de todo*/
+transition: background-color 0.5s ease backdrop-filter 0.5s ease;
+/* permite que cuando cambie el colo o el desenfoque la ani,ación sea suave (0.55 seg).*/    
+
+}
+/*Estilo inicial cuando esta arriba*/
+header.default {
+    background-color: white;
+    backdrop-filter: blur(0px);
+}
+/*cuando usamos el scroll se mantiene en blanco*/
+/* Estilo al hacer scroll */
+header.scrolled {
+    background-color: rgb(0,0,0,0.7); /*más transparente  */
+    backdrop-filter: blur(5px);   /*efecto sutil de desenfoque*/
+}
+/* Cuando el heador esta scrolled*/
+/*Cuando hacemos el scroll cambia el fondo*/
+header h1, header .nav_iconos i {
+    transition: color 0.5s ease;  /* transcision suave del color ease es para que lo haga  de lento a raído*/
+}
+header.scrolled h1, header.scrolled.nav_iconos i {
+    color: white;  /* cambia a blanco al haer scroll*/
+}
+header.scrolled #lupa {
+    color: rgba(182,154,118);
+    /*le mantengo el color porque se pierde el blanco*/
+
+}
+a::after{
+    /* crea un pseudoelemento después del enlace */
+    content: "";
+    /*elemento vacio que me pide un pseudoelemento */
+    position: absolute;
+    /*necesito que afecte dentro del a*/
+  width: 0;
+  height: 2px;
+    
+    /*empieza la linea este tamaño*/
+    bottom: 0;
+    /*debajo de la etiqueta*/
+    left: 0;
+    background-color: white;
+    transition: width 0.8s ease;
+    /* se ocupa para el efecto visual*/
+
+}
+a:hover::after{
+width: 100%;
+/* crece linea de 0 a 100*/
+}
+a:hover {
+    transform: scale(1.2);
+}
+.iconos_iconos {
+    display: flex;
+    height: 100px;
+}
+
+h1 {
+    width: 55%;
+    font-family: cursive;
+    color: rgb(117, 53, 7);
+    font-size: 250%;
+    text-align: right;
+    align-content: center;
+    font-weight: 200;
+}
+
+.nav_iconos {
+    width: 45%;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    i {
+        color: rgb(117, 53, 7);
+    }
+}
+
+.buscador {
+    display: flex;
+    align-items: center;
+}
+
+input {
+
+    margin-left: 5%;
+    /* quitamos el 15% */
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+    border: solid rgba(117, 53, 7, 0.319) 2px;
+    border-right: none;
+    /* elimina línea entre input y lupa */
+    height: 25px;
+    padding-left: 10px;
+}
+
+
+.buscador a {
+
+    background-color: white;
+    border: solid rgba(117, 53, 7, 0.319) 2px;
+    border-left: none;
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+    padding: 1px 5px;
+
+}
+
+.nav_links {
+
+    display: flex;
+    justify-content: space-between;
+    background-color: rgb(182, 154, 118);
+    padding: 1%;
+
+    a {
+        color: white;
+
+        margin-left: 8%;
+        margin-right: 8%;
+        font-size: large;
+    }
+}
+
+.cont_video {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    height: 600px;
+}
+
+video {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+    filter: brightness(60%);
+}
+
+.contenido {
+    color: white;
+    text-align: center;
+    align-items: center;
+    align-content: center;
+    height: 100%;
+    flex-direction: column;
+
+    h2 {
+        font-size: 50px;
+    }
+
+    i {
+        font-size: x-large;
+        margin-top: 2%;
+    }
+
+}
+
+.titulo {
+    color: brown;
+    padding-left: 4%;
+    padding-top: 5%
+}
+
+.cont_principal {
+    padding-top: 2%;
+}
+
+.cont_recomendaciones {
+    display: flex;
+    justify-content: space-between;
+    padding: 2% 5%;
+}
+
+.cont_recomendaciones div {
+    width: 15%;
+    text-align: center;
+
+    img {
+        width: 100%;
+    }
+
+    h3,
+    p,
+    a {
+        font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        margin: 4%;
+    }
+
+    a {
+        background-color: rgb(154, 27, 27);
+        color: #ffffff;
+        padding: 0% 7%;
+    }
+}
+
+.cont_libros {
+    display: flex;
+    overflow-x: scroll;
+}
+
+.libros_libros {
+    padding: 2% 5% 0% 4%;
+    text-align: center;
+
+    h3,
+    p,
+    a {
+        font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        margin: 4%;
+
+    }
+
+    .libros_libros strong {
+        color: goldenrod;
+        font-size: x-large;
+    }
+
+    .libros_libros a , .agregar-carrito{
+        background-color: rgb(154, 27, 27);
+        color: #ffffff;
+        padding: 0% 7%;
+    }
+
+}
+
+.imagen_fondo {
+    margin-top: 1%;
+    position: relative;
+    height: 800px;
+    background-image: url('IMAGEN/libreria.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.imagen_fondo::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.579);
+    /* opacidad */
+}
+
+.texto_conocenos {
+    z-index: 1;
+}
+
+.texto_conocenos h2,
+.texto_conocenos h3 {
+    color: gold;
+    font-size: 300%;
+    padding: 2%;
+}
+
+.texto_conocenos p {
+
+    color: white;
+    font-size: 160%;
+    width: 50%;
+    margin-left: 25%;
+
+}
+#carrito{
+    position: fixed;   /*el carrito esta fijo aunque se haga scroll*/
+    top: 100px;
+    right: 20px; /* lo ubica a 100px del borde superior  y 20 px del borde derecho*/
+    width: 250px;  /*el tamaño que quiero del carrito*/
+    background: white;
+    border: 2px solid goldenrod;
+    padding: 10px;
+    display: none;
+    /*este es el que oculta para que no se vea cuando recien abrimos la pagina, solo se vera cuando le de click al crrito o al ver más, pero eso lo hara JS*/
+    
+}
+#carrito h2{
+    color: brown;
+}
+#carrito li{
+    margin: 5px 0;
+}
+/*este es la tela fondo gris, para que resalte el carrito */
+#modal-carrito{
+    position: fixed;  /*visible y ocupa toda la pantalla*/
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0,0.7);
+    display: none;   /*lo oculta ´pero se activa con JS*/
+    justify-content: center;
+    align-items: center;
+    /*alineado tanto horizontal y verticalmente al centro*/
+}
+/*fondo del contenedor del carrito*/
+.modal-contenido{
+    background: white;
+    padding: 30px;
+    width: 400px;
+    border-radius: 10px;
+    text-align: center;
+}
+.modal-contenido h2{
+    color: brown;
+}
+#lista-carrito{
+    list-style: none;
+    margin-top: 20px;
+}
+#lista-carrito li{
+    margin: 10px 0;
+}
+#cerrar-carrito{
+    margin-top: 20px;
+    padding: 10px 20px;
+    background: brown;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+footer{
+    background-color:rgba(182,154,118);
+    a,p,li,h1{
+    color: white;
+}
+i{
+    color: rgb(53, 53, 115)
+}
+    
+    }
+.footer1{
+        display: grid;
+        grid-template-columns: repeat(3,1fr);
+        h1{
+            text-align: left;
+            border-bottom: #ffffff 2px solid;
+            width: 95%;
+        }
+}
+.footer p,ul{
+    margin-top:2%;
+    width: 95%;
+    margin-bottom: 3%;
+
+}
+.div1{
+    margin-left: 2%;
+}
+ul{
+    list-style: none;
+    padding: 0;
+    li{
+        margin-bottom: 2%;
+    }
+}
+.redes-sociales{
+    margin-right: 30%;
+    text-align: center;
+    i{
+        font-size: x-large;
+        margin-right: 2%;
+    }
+
+}
+footer input{
+    width: 80%;
+    margin-left: 0%;
+}
+footer button{
+    height: 10%;
+    border-radius: 0 10px 10px 0;
+    border-style: none;
+    background-color: rgb(191, 138, 138);
+    color:#ffffff;
+    font-weight: bolder;
+    cursor: pointer;
+}
+.derechos{
+    text-align: center;
+    padding: 1%;
+
+}
+
